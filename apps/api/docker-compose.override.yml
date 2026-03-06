@@ -1,0 +1,19 @@
+# Local development overrides
+# This file is automatically loaded by docker-compose alongside docker-compose.yml
+# Use it for machine-specific settings that shouldn't be committed
+
+version: '3.8'
+
+services:
+  postgres:
+    # Uncomment to use a different port locally
+    # ports:
+    #   - '5433:5432'
+    environment:
+      POSTGRES_PASSWORD: yourpassword
+
+  redis:
+    # Uncomment to set a Redis password locally
+    # command: redis-server --appendonly yes --requirepass yourredispassword
+    ports:
+      - '6379:6379'
